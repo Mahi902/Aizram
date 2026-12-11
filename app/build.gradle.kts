@@ -13,6 +13,9 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
+        val azureClientId = (project.findProperty("AZURE_CLIENT_ID") as String?)
+            ?: System.getenv("AZURE_CLIENT_ID") ?: "00000000402b5328"
+        buildConfigField("String", "AZURE_CLIENT_ID", "\"$azureClientId\"")
     }
 
     buildTypes {
@@ -28,6 +31,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     kotlinOptions {

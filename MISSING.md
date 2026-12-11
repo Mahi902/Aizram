@@ -37,18 +37,21 @@ Minecraft talks to the screen through LWJGL 3 + GLFW. Stock LWJGL has no Android
 - Mouse grab mode (camera look) vs. cursor mode (menus) must switch correctly.
 - Physical keyboard, mouse and gamepad support.
 
-## 7. Complete launch arguments ⚠️
+## 7. Complete launch arguments ✅ done
+`VersionResolver.kt` + `RuntimeBridge.kt` now build the full command.
 `RuntimeBridge.kt` puts only `client.jar` on the classpath.
 - Parse the version JSON fully: every library, with `rules` (OS filtering), into `-cp`.
 - Substitute `${...}` placeholders in `arguments.game` / `arguments.jvm` (or legacy `minecraftArguments`).
 - Pass `--assetIndex`, `--accessToken` (real token), `--userType msa`, `--versionType`.
 - Handle `inheritsFrom` for Fabric/Forge/Quilt versions.
 
-## 8. Assets ❌
+## 8. Assets ✅ done
+`AssetDownloader.kt`: parallel, retried, SHA-1 verified, legacy mapping.
 - Download the asset index and every object from `resources.download.minecraft.net` into `assets/objects/`, with SHA-1 checks.
 - Legacy versions need `virtual/legacy` or `resources/` mapping.
 
-## 9. Microsoft login ⚠️
+## 9. Microsoft login ⚠️ (code ready, needs your Azure app)
+Client ID now comes from `AZURE_CLIENT_ID` (gradle property or GitHub secret). Remaining steps are outside code:
 - `MicrosoftAuthManager.kt` borrows client ID `00000000402b5328`, which is unlikely to work with this device-code flow.
 - Register your own Azure app (public client, device-code or redirect flow), then request Minecraft API access from Mojang for that app ID — without approval, `api.minecraftservices.com` rejects the token.
 - Store refresh tokens securely (Android Keystore) and refresh silently.
@@ -63,8 +66,8 @@ Minecraft talks to the screen through LWJGL 3 + GLFW. Stock LWJGL has no Android
 - Memory: warn when `-Xmx` exceeds what the device can give.
 
 ## 12. Smaller gaps
-- Java version auto-selection per Minecraft version.
-- Downloads: resume, retries, parallelism, progress UI.
+- ✅ Java version auto-selection per Minecraft version (done in `RuntimeBridge.runtimeFor`).
+- ⚠️ Downloads: retries + parallelism done for assets; resume and progress bar still missing.
 - Instance folders (separate mods/saves per profile), import/export.
 - On-screen control layout editor.
 - 32-bit device support (optional).

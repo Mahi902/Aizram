@@ -56,6 +56,7 @@ class VersionManifestClient(private val store: ProfileStore) {
         var downloadedLibs = 0
         for (i in 0 until libs.length()) {
             val lib = libs.getJSONObject(i)
+            if (!VersionResolver.rulesAllow(lib.optJSONArray("rules"))) continue
             val dls = lib.optJSONObject("downloads") ?: continue
             val artifact = dls.optJSONObject("artifact") ?: continue
             val path = artifact.getString("path")
@@ -68,7 +69,9 @@ class VersionManifestClient(private val store: ProfileStore) {
                 downloadedLibs++
             }
         }
-        onLog("Version ${version.id} ready ($downloadedLibs new libraries).")
+        onLog("$downloadedLibs new libraries.")
+        AssetDownloader(store).downloadAssets(root, onLog)
+        onLog("Version ${version.id} ready.")
     }
 
     private fun downloadVerified(

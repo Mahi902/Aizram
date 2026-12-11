@@ -1,5 +1,6 @@
 package com.aizram.launcher.auth
 
+import com.aizram.launcher.BuildConfig
 import com.aizram.launcher.model.MinecraftAccount
 import org.json.JSONArray
 import org.json.JSONObject
@@ -13,7 +14,8 @@ import java.net.URLEncoder
  * Note: Replace CLIENT_ID with your registered Azure AD public client ID for production use.
  */
 object MicrosoftAuthManager {
-    private const val CLIENT_ID = "00000000402b5328" // Public Minecraft desktop client ID format
+    // Set AZURE_CLIENT_ID in gradle.properties or as a CI secret. Must be an Azure app approved by Mojang.
+    private val CLIENT_ID: String = BuildConfig.AZURE_CLIENT_ID
     private const val SCOPE = "XboxLive.signin offline_access"
 
     data class DeviceCodePrompt(
