@@ -67,4 +67,20 @@
         <item name="android:textColor">@color/secondary_text</item>
         <item name="android:drawableTint">@color/secondary_text</item>
     </style>
+
+    <style name="AzNavTab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/az_nav_tint</item>
+        <item name="android:drawableTint">@color/az_nav_tint</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
 </resources>

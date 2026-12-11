@@ -1,51 +1,82 @@
-<androidx.constraintlayout.widget.ConstraintLayout
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aizram skeleton: top bar / content / progress / bottom navigation -->
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent">
+    android:background="@color/background_app"
+    android:orientation="vertical">
 
-    <com.kdt.mcgui.mcAccountSpinner
-        android:id="@+id/account_spinner"
+    <!-- Top bar -->
+    <LinearLayout
+        android:id="@+id/az_top_bar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_52sdp"
+        android:background="@color/background_status_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp">
 
-        android:dropDownWidth="@dimen/_250sdp"
-        android:dropDownVerticalOffset="@dimen/_52sdp"
+        <ImageView
+            android:layout_width="33dp"
+            android:layout_height="15dp"
+            android:src="@drawable/az_logo"
+            android:importantForAccessibility="no"/>
 
-        app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/az_section_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="@string/az_tab_home"
+            android:textColor="@color/primary_text"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"/>
 
-    <ImageButton
-        android:id="@+id/setting_button"
-        android:layout_width="@dimen/_52sdp"
-        android:layout_height="@dimen/_52sdp"
-        android:background="?attr/selectableItemBackground"
-        android:src="@drawable/ic_menu_settings"
-        android:scaleType="fitCenter"
-        android:paddingVertical="@dimen/_8sdp"
+        <com.kdt.mcgui.mcAccountSpinner
+            android:id="@+id/account_spinner"
+            android:layout_width="@dimen/_160sdp"
+            android:layout_height="match_parent"
+            android:dropDownWidth="@dimen/_250sdp"
+            android:dropDownVerticalOffset="@dimen/_52sdp"/>
 
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <!-- Kept for engine compatibility; navigation now lives in the bottom bar -->
+        <ImageButton
+            android:id="@+id/setting_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:importantForAccessibility="no"/>
+    </LinearLayout>
 
-    <!-- Holding most of the dynamic content -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/container_fragment"
-
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/progress_layout"
-        app:layout_constraintTop_toBottomOf="@+id/account_spinner" />
-
+        android:layout_weight="1"/>
 
     <com.kdt.mcgui.ProgressLayout
         android:id="@+id/progress_layout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="wrap_content"/>
 
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Bottom navigation -->
+    <LinearLayout
+        android:id="@+id/az_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/background_status_bar"
+        android:orientation="horizontal">
+        <TextView android:id="@+id/az_tab_home" style="@style/AzNavTab"
+            android:drawableTop="@drawable/ic_menu_home" android:text="@string/az_tab_home"/>
+        <TextView android:id="@+id/az_tab_install" style="@style/AzNavTab"
+            android:drawableTop="@drawable/ic_add_modded" android:text="@string/az_tab_install"/>
+        <TextView android:id="@+id/az_tab_modpacks" style="@style/AzNavTab"
+            android:drawableTop="@drawable/ic_add" android:text="@string/az_tab_modpacks"/>
+        <TextView android:id="@+id/az_tab_settings" style="@style/AzNavTab"
+            android:drawableTop="@drawable/ic_menu_settings" android:text="@string/az_tab_settings"/>
+    </LinearLayout>
+</LinearLayout>

@@ -22,45 +22,10 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="8dp">
-                <ImageView
-                    android:layout_width="44dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/az_logo"
-                    android:importantForAccessibility="no"/>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/az_title"
-                        android:textColor="@color/primary_text"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.15"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/az_tagline"
-                        android:textColor="@color/secondary_text"
-                        android:textSize="12sp"/>
-                </LinearLayout>
-            </LinearLayout>
-
             <!-- Tool tiles: 2 x 2 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
                 <com.kdt.mcgui.AzTileButton
                     android:id="@+id/custom_control_button"

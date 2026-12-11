@@ -140,6 +140,7 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            if (f.getId() == R.id.container_fragment) updateAizramNav(f);
         }
     };
 
@@ -332,6 +333,7 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
         mSettingsButton.setOnClickListener(mSettingButtonListener);
+        setupAizramNav();
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -488,5 +490,46 @@ public class LauncherActivity extends BaseActivity {
         mSettingsButton = findViewById(R.id.setting_button);
         mAccountSpinner = findViewById(R.id.account_spinner);
         mProgressLayout = findViewById(R.id.progress_layout);
+    }
+
+    /* ---------- Aizram bottom navigation ---------- */
+    private View[] mAzTabs;
+    private android.widget.TextView mAzTitle;
+
+    private void setupAizramNav() {
+        mAzTitle = findViewById(R.id.az_section_title);
+        mAzTabs = new View[]{ findViewById(R.id.az_tab_home), findViewById(R.id.az_tab_install),
+                findViewById(R.id.az_tab_modpacks), findViewById(R.id.az_tab_settings) };
+        mAzTabs[0].setOnClickListener(v -> Tools.backToMainMenu(this));
+        mAzTabs[1].setOnClickListener(v -> openAizramTab(net.kdt.pojavlaunch.fragments.ProfileTypeSelectFragment.class,
+                net.kdt.pojavlaunch.fragments.ProfileTypeSelectFragment.TAG));
+        mAzTabs[2].setOnClickListener(v -> openAizramTab(net.kdt.pojavlaunch.fragments.ModpackCreateFragment.class,
+                net.kdt.pojavlaunch.fragments.ModpackCreateFragment.TAG));
+        mAzTabs[3].setOnClickListener(v -> openAizramTab(LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG));
+        selectAizramTab(0);
+    }
+
+    private void openAizramTab(Class<? extends Fragment> cls, String tag) {
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
+        if (cls.isInstance(current)) return;
+        // Tabs are siblings: always go back to Home first so the back stack stays shallow.
+        getSupportFragmentManager().popBackStackImmediate("ROOT", 0);
+        Tools.swapFragment(this, cls, tag, null);
+    }
+
+    private void updateAizramNav(Fragment f) {
+        if (mAzTabs == null) return;
+        String n = f.getClass().getName();
+        if (f instanceof MainMenuFragment) selectAizramTab(0);
+        else if (f instanceof net.kdt.pojavlaunch.fragments.ProfileTypeSelectFragment || n.contains("InstallFragment")) selectAizramTab(1);
+        else if (f instanceof net.kdt.pojavlaunch.fragments.ModpackCreateFragment || n.contains("SearchMod")) selectAizramTab(2);
+        else if (n.contains(".prefs.")) selectAizramTab(3);
+        else { selectAizramTab(-1); mAzTitle.setText(R.string.app_short_name); }
+    }
+
+    private void selectAizramTab(int index) {
+        int[] titles = { R.string.az_tab_home, R.string.az_tab_install, R.string.az_tab_modpacks, R.string.az_tab_settings };
+        for (int i = 0; i < mAzTabs.length; i++) mAzTabs[i].setSelected(i == index);
+        if (index >= 0) mAzTitle.setText(titles[index]);
     }
 }

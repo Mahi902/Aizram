@@ -519,4 +519,8 @@
 
     <string name="az_tagline">Minecraft: Java Edition, on your phone</string>
     <string name="az_title" translatable="false">AIZRAM</string>
+    <string name="az_tab_home">Home</string>
+    <string name="az_tab_install">Install</string>
+    <string name="az_tab_modpacks">Modpacks</string>
+    <string name="az_tab_settings">Settings</string>
 </resources>
