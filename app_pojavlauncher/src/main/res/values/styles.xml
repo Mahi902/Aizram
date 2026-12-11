@@ -7,7 +7,7 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:statusBarColor">@color/background_status_bar</item>
         <item name="android:navigationBarColor">@color/background_app</item>
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+        <item name="preferenceTheme">@style/AzPreferenceTheme</item>
 
         <item name="android:textSize">@dimen/_12ssp</item>
 
@@ -198,5 +198,47 @@
     <style name="AzGap">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">14dp</item>
+    </style>
+
+    <!-- Aizram settings: every page uses these row and section templates -->
+    <style name="AzPreferenceTheme" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="preferenceStyle">@style/AzPref</item>
+        <item name="preferenceScreenStyle">@style/AzPref.Screen</item>
+        <item name="preferenceCategoryStyle">@style/AzPref.Category</item>
+        <item name="switchPreferenceStyle">@style/AzPref.Switch</item>
+        <item name="switchPreferenceCompatStyle">@style/AzPref.SwitchCompat</item>
+        <item name="checkBoxPreferenceStyle">@style/AzPref.CheckBox</item>
+        <item name="dialogPreferenceStyle">@style/AzPref.Dialog</item>
+        <item name="editTextPreferenceStyle">@style/AzPref.EditText</item>
+        <item name="seekBarPreferenceStyle">@style/AzPref.SeekBar</item>
+        <item name="android:scrollbars">vertical</item>
+    </style>
+    <style name="AzPref" parent="Preference.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
+    </style>
+    <style name="AzPref.Screen" parent="Preference.PreferenceScreen.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
+    </style>
+    <style name="AzPref.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/az_pref_category</item>
+    </style>
+    <style name="AzPref.Switch" parent="Preference.SwitchPreference.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
+    </style>
+    <style name="AzPref.SwitchCompat" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
+    </style>
+    <style name="AzPref.CheckBox" parent="Preference.CheckBoxPreference.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
+    </style>
+    <style name="AzPref.Dialog" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
+    </style>
+    <style name="AzPref.SeekBar" parent="Preference.SeekBarPreference.Material">
+        <item name="android:layout">@layout/az_pref_seekbar</item>
+        <item name="showSeekBarValue">true</item>
+    </style>
+    <style name="AzPref.EditText" parent="Preference.DialogPreference.EditTextPreference.Material">
+        <item name="android:layout">@layout/az_pref_row</item>
     </style>
 </resources>
