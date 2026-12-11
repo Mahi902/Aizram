@@ -17,7 +17,7 @@ public class MineEditText extends androidx.appcompat.widget.AppCompatEditText {
 	}
 
 	public void init() {
-		setBackgroundColor(Color.parseColor("#131313"));
+		setBackgroundResource(net.kdt.pojavlaunch.R.drawable.az_edittext_background);
 		setPadding(5, 5, 5, 5);
 	}
 }

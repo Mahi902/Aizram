@@ -156,4 +156,47 @@
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
+
+    <style name="AzGroup">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/az_card_background</item>
+        <item name="android:padding">14dp</item>
+    </style>
+    <style name="AzLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="AzValue">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/az_edittext_background</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:textColorHint">#6F8189</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="AzRowButton" parent="AzButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:textColor">@color/az_accent</item>
+    </style>
+    <style name="AzSpinnerBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/az_edittext_background</item>
+    </style>
+    <style name="AzGap">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">14dp</item>
+    </style>
 </resources>

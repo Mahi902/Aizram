@@ -529,4 +529,9 @@
     <string name="az_sign_in">Sign in</string>
     <string name="az_microsoft_account">Microsoft account\nThe account that owns Minecraft</string>
     <string name="az_local_account">Local account\nOffline play only</string>
+    <string name="az_section_game">Game</string>
+    <string name="az_section_performance">Performance</string>
+    <string name="az_game_folder">Game folder</string>
+    <string name="az_local_title">Local account</string>
+    <string name="az_local_note">Local accounts only work offline and in singleplayer.</string>
 </resources>
