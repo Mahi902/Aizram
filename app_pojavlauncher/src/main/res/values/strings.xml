@@ -523,4 +523,10 @@
     <string name="az_tab_install">Install</string>
     <string name="az_tab_modpacks">Modpacks</string>
     <string name="az_tab_settings">Settings</string>
+    <string name="az_more">More</string>
+    <string name="az_browse_modpacks">Browse modpacks\nSearch and install modpacks online</string>
+    <string name="az_import_modpack">Import modpack\nFrom a .zip or .mrpack file</string>
+    <string name="az_sign_in">Sign in</string>
+    <string name="az_microsoft_account">Microsoft account\nThe account that owns Minecraft</string>
+    <string name="az_local_account">Local account\nOffline play only</string>
 </resources>
