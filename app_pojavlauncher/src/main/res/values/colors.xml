@@ -12,4 +12,7 @@
 
     <color name="primary_text">#FFFFFF</color>
     <color name="secondary_text">#A9B8BF</color>
+    <color name="az_card">#18232A</color>
+    <color name="az_card_stroke">#24343C</color>
+    <color name="az_accent">#1FB58F</color>
 </resources>
