@@ -1,5 +1,7 @@
 # Aizram (AZ Launcher)
 
+> ⚠️ **Status: not functional yet.** This is a launcher shell that cannot start Minecraft. See [MISSING.md](MISSING.md) for everything that still needs to be built.
+
 **Aizram** (**AZ Launcher**) is an independent, open-source Android launcher shell for **Minecraft: Java Edition**, written in Kotlin (`minSdk 24`, `targetSdk 34`, JVM 17).
 
 > **Legal Notice:** NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
